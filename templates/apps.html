@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AjarinAI</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="icon" type="image/x-icon" href="../static/img/logo.jpeg">
+</head>
+<body>
+    <header class="header">
+        <img src="../static/img/logo.jpeg" alt="logo" width="100" height="100">
+        <ul class="main-list">
+        </ul>
+      </header>
+      <main class="main-login">
+        {% block content %}
+        <h1>Welcome to AjarinAI</h1><br><br>
+        {% endblock %}
+        
+        <form method="POST" action="{{ url_for('apps') }}" enctype="multipart/form-data" >
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <p style="margin: 0;">Enter text or use voice recording:</p>
+                <input type="text" name="prompt" placeholder="Enter text or use voice recording" value="{{ text or '' }}">
+                <button type="submit" name="action" value="record" formnovalidate class="form__button" style="width: auto; padding: 12px 20px;">
+
+                </button>
+            </div>
+            <br><br>
+            <button type="submit" name="action" value="analyze" class="form__button">Upload & Analyze</button>
+        </form>
+        
+        {% if hasil_teks %}
+        <div class="result-container" style="margin-top: 30px; padding: 20px; border: 1px solid #ccc; border-radius: 5px; background-color: #f9f9f9;">
+            <h2>AI Response:</h2>
+            <p>{{ hasil_teks }}</p>
+        </div>
+        {% endif %}
+      </main>
+</body>
+</html>
